@@ -1,0 +1,11 @@
+@HotReloadServer_HostAddress = http://localhost:5115
+
+GET {{HotReloadServer_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{HotReloadServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
