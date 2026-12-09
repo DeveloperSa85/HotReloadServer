@@ -30,6 +30,16 @@
         .some(entry => entry.initiatorType === 'script' && pathOf(entry.name) === changedPath);
   };
 
+  function* querySelectorAllDeep(selector, root = document) {
+    yield* root.querySelectorAll(selector);
+
+    for (const element of root.querySelectorAll("*")) {
+      if (element.shadowRoot) {
+        yield* querySelectorAllDeep(selector, element.shadowRoot);
+      }
+    }
+  }
+
   function morphWithDSD(from, to, childrenOnly = false) {
     return morphdom(from, to, {
       childrenOnly: childrenOnly ||
